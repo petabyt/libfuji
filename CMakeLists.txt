@@ -47,7 +47,7 @@ target_compile_options(fuji
     PRIVATE -Wall -Wshadow -Wcast-qual -Wpedantic -Werror=incompatible-pointer-types -Werror=deprecated-declarations
 )
 
-target_include_directories(fuji PUBLIC ${PROJECT_SOURCE_DIR}/lib)
+target_include_directories(fuji PUBLIC ${PROJECT_SOURCE_DIR}/src)
 target_link_libraries(fuji PUBLIC libpict fp)
 if(TARGET pakrt)
     target_link_libraries(fuji PUBLIC pakrt)
