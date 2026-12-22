@@ -31,4 +31,4 @@ jobs:
     - name: Run unit test
       run: build/libfuji-cli --test-wifi
     - name: Static analysis
-      run: spatch --sp-file libpict/test/mutex.cocci --no-includes lib/*.c
+      run: spatch --sp-file libpict/test/mutex.cocci --no-includes src/*.c
