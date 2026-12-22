@@ -8,11 +8,11 @@ option(LIBFUJI_INCLUDE_CLI "Include cli program for CI/testing" OFF)
 option(LIBFUJI_MODULE "Compile as libpak module" OFF)
 
 set(FUJI_CORE
-    lib/fuji.c
-    lib/data.c
-    lib/discovery.c
-    lib/fuji_usb.c
-    lib/exif.c
+    src/fuji.c
+    src/data.c
+    src/discovery.c
+    src/fuji_usb.c
+    src/exif.c
 )
 
 if(LIBFUJI_MODULE)
@@ -24,7 +24,7 @@ if(LIBFUJI_MODULE)
             add_library(pak ALIAS PkgConfig::LIBPAK)
         endif()
     endif()
-    set(FUJI_CORE ${FUJI_CORE} lib/module.c lib/bluetooth.c)
+    set(FUJI_CORE ${FUJI_CORE} src/module.c src/bluetooth.c)
 endif()
 
 if(NOT TARGET fp)
@@ -58,8 +58,8 @@ endif()
 
 if(LIBFUJI_INCLUDE_CLI)
     add_executable(libfuji-cli
-        lib/cli.c
-        lib/jank.c
+        src/cli.c
+        src/jank.c
     )
     target_link_libraries(libfuji-cli PUBLIC fuji)
 endif()
