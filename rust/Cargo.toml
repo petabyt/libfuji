@@ -1,0 +1,21 @@
+[package]
+name = "libfuji-sys"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+description = "Experimental Rust bindings to libfuji types and APIs (no linking)"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+libpict-sys = { path = "../libpict/rust" }
+
+[features]
+# Implement the non-variadic libfuji frontend hooks (app_* / plat_* /
+# fuji_discovery_check_cancel) in Rust so that binaries linking libfuji.a
+# resolve them without writing a C frontend. Disable if you build libfuji
+# with LIBFUJI_MODULE=ON or provide your own definitions.
+default = ["frontend-defaults"]
+frontend-defaults = []
