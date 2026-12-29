@@ -22,6 +22,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+#define EZXML_NOMMAP
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -29,9 +30,6 @@
 #include <ctype.h>
 #include <unistd.h>
 #include <sys/types.h>
-#ifndef EZXML_NOMMAP
-#include <sys/mman.h>
-#endif // EZXML_NOMMAP
 #include <sys/stat.h>
 #include "ezxml.h"
 
