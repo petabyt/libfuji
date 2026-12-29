@@ -13,6 +13,11 @@ set(FUJI_CORE
     src/discovery.c
     src/fuji_usb.c
     src/exif.c
+
+	src/fp_d185.c
+	src/fp_data.c
+	src/fp_xml.c
+	src/ezxml.c
 )
 
 if(LIBFUJI_MODULE)
@@ -25,10 +30,6 @@ if(LIBFUJI_MODULE)
         endif()
     endif()
     set(FUJI_CORE ${FUJI_CORE} src/module.c src/bluetooth.c)
-endif()
-
-if(NOT TARGET fp)
-    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/fp ${CMAKE_CURRENT_BINARY_DIR}/fp)
 endif()
 
 if(NOT TARGET libpict)
@@ -48,7 +49,7 @@ target_compile_options(fuji
 )
 
 target_include_directories(fuji PUBLIC ${PROJECT_SOURCE_DIR}/src)
-target_link_libraries(fuji PUBLIC libpict fp)
+target_link_libraries(fuji PUBLIC libpict)
 if(TARGET pakrt)
     target_link_libraries(fuji PUBLIC pakrt)
 endif()
@@ -62,4 +63,8 @@ if(LIBFUJI_INCLUDE_CLI)
         src/jank.c
     )
     target_link_libraries(libfuji-cli PUBLIC fuji)
+    add_executable(fp
+        test/fuji_profile.c
+    )
+    target_link_libraries(fp PUBLIC fuji)
 endif()

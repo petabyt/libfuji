@@ -28,7 +28,7 @@ int parse_fp_files(const char *folder_path, int expect) {
 }
 
 int parse_raw_files(void) {
-	const char *folder_path = "d185";
+	const char *folder_path = "test/d185";
 	DIR *dir = opendir(folder_path);
 	if (!dir) return -1;
 
@@ -95,9 +95,9 @@ int test_d185(void) {
 
 int test(void) {
 	int rc;
-	rc = parse_fp_files("fp1", 0);
+	rc = parse_fp_files("test/fp1", 0);
 	if (rc) return rc;
-	rc = parse_fp_files("fp2", 0);
+	rc = parse_fp_files("test/fp2", 0);
 	if (rc) return rc;
 	rc = test_d185();
 	if (rc) return rc;
